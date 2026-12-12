@@ -16,7 +16,7 @@ from urllib.request import Request, urlopen
 
 BASE_URL = "https://dev-the-secret-books.pantheonsite.io"
 FALLBACK_URL = "https://live-the-secret-books.pantheonsite.io"
-CUSTOM_DOMAIN = "tsb.wstudio3d.com"
+CUSTOM_DOMAIN = "the-secret-books.com"
 SITE_URL = f"https://{CUSTOM_DOMAIN}"
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs"
@@ -165,13 +165,27 @@ def extract_thumb(content: str) -> str:
     return match.group(1) if match else ""
 
 
-def page_start(title: str, depth: int = 0, body_class: str = "") -> str:
+def page_start(
+    title: str,
+    depth: int = 0,
+    body_class: str = "",
+    canonical_path: str | None = "/",
+    noindex: bool = False,
+) -> str:
     css = rel("assets/css/styles.css", depth)
     js = rel("assets/js/site.js", depth)
     icon = rel("assets/img/TSB-Logo-App-50x50.png", depth)
     page_title = f"{title} - The Secret Books"
     description = "The Secret Books is a clean digital library of apocryphal, lost, and hidden biblical writings."
     seo_image = f"{SITE_URL}/{SEO_IMAGE_ASSET}"
+    canonical_url = f"{SITE_URL}{canonical_path}" if canonical_path else ""
+    canonical_tags = (
+        f'  <meta property="og:url" content="{canonical_url}">\n'
+        f'  <link rel="canonical" href="{canonical_url}">\n'
+        if canonical_url
+        else ""
+    )
+    robots_tag = '  <meta name="robots" content="noindex, follow">\n' if noindex else ""
     nav = [
         ("Home", rel("index.html", depth)),
         ("Books", rel("books/index.html", depth)),
@@ -186,7 +200,7 @@ def page_start(title: str, depth: int = 0, body_class: str = "") -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{escape(page_title)}</title>
   <meta name="description" content="{escape(description)}">
-  <meta property="og:type" content="website">
+{robots_tag}{canonical_tags}  <meta property="og:type" content="website">
   <meta property="og:site_name" content="The Secret Books">
   <meta property="og:title" content="{escape(page_title)}">
   <meta property="og:description" content="{escape(description)}">
@@ -216,7 +230,7 @@ def page_start(title: str, depth: int = 0, body_class: str = "") -> str:
 def page_end(depth: int = 0) -> str:
     return f"""
   <footer class="site-footer">
-    <p>The Secret Books. Ancient wisdom gathered for the present and the future.</p>
+    <p>The Secret Books. Ancient wisdom gathered for the present and the future. by Apollo Sol Invictus Maximus</p>
     <a href="{rel('books/index.html', depth)}">Explore the Library</a>
   </footer>
 </body>
@@ -251,7 +265,7 @@ def render_home(books: list[Book], assets: dict[str, str]) -> str:
     character_bg = rel(assets["character_bg"], 0)
     character_img = rel(assets["character_img"], 0)
     moon_bg = rel(assets["moon_bg"], 0)
-    return page_start("Discover", 0, "home") + f"""
+    return page_start("Discover", 0, "home", "/") + f"""
   <main>
     <section class="hero" style="background: url('{hero_bg}') center/cover no-repeat">
       <div class="hero-mask"></div>
@@ -342,7 +356,7 @@ def render_home(books: list[Book], assets: dict[str, str]) -> str:
 
 def render_books_index(books: list[Book]) -> str:
     cards = "".join(book_card(book, 1) for book in books)
-    return page_start("Books", 1, "library") + f"""
+    return page_start("Books", 1, "library", "/books/") + f"""
   <main>
     <section class="page-hero narrow">
       <p class="eyebrow">Books</p>
@@ -375,7 +389,7 @@ def render_book(book: Book, previous_book: Book | None, next_book: Book | None) 
         if next_book
         else ""
     )
-    return page_start(book.title, 1, "book-page") + f"""
+    return page_start(book.title, 1, "book-page", f"/{book.slug}/") + f"""
   <main>
     <section class="book-title-hero" style="background: url('{cover}') center/cover no-repeat">
       <div class="book-title-hero-inner">
@@ -408,7 +422,7 @@ def render_book(book: Book, previous_book: Book | None, next_book: Book | None) 
 def render_ibook(assets: dict[str, str]) -> str:
     pdf = rel(assets["ibook_pdf"], 1)
     image = rel(assets.get("book_cover") or assets["ibook_img"], 1)
-    return page_start("iBook", 1, "product-page") + f"""
+    return page_start("iBook", 1, "product-page", "/ibook/") + f"""
   <main>
     <section class="product-layout">
       <div class="product-copy">
@@ -429,7 +443,7 @@ def render_ibook(assets: dict[str, str]) -> str:
 def render_app(assets: dict[str, str], audio_asset: str) -> str:
     app_img = rel(assets["app_img"], 1)
     audio = rel(audio_asset, 1)
-    return page_start("Secret App", 1, "product-page") + f"""
+    return page_start("Secret App", 1, "product-page", "/secret-app/") + f"""
   <main>
     <section class="product-layout">
       <div class="product-copy">
@@ -451,8 +465,14 @@ def render_app(assets: dict[str, str], audio_asset: str) -> str:
 """ + page_end(1)
 
 
-def render_placeholder(title: str, message: str, depth: int = 1) -> str:
-    return page_start(title, depth, "status-page") + f"""
+def render_placeholder(
+    title: str,
+    message: str,
+    depth: int = 1,
+    canonical_path: str | None = None,
+    noindex: bool = False,
+) -> str:
+    return page_start(title, depth, "status-page", canonical_path, noindex) + f"""
   <main>
     <section class="page-hero narrow">
       <p class="eyebrow">The Secret Books</p>
@@ -607,8 +627,6 @@ def main() -> None:
                 item.unlink()
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
-    (OUT / "CNAME").write_text(f"{CUSTOM_DOMAIN}\n", encoding="utf-8")
-
     assets, audio_asset = collect_site_assets()
     write_static_assets(collect_audio_playlist())
     books = collect_books()
@@ -619,13 +637,13 @@ def main() -> None:
     write(OUT / "secret-app" / "index.html", render_app(assets, audio_asset))
     write(
         OUT / "login" / "index.html",
-        render_placeholder("Login", "Account login is not required for this library edition. You can read the books directly from the archive."),
+        render_placeholder("Login", "Account login is not required for this library edition. You can read the books directly from the archive.", canonical_path="/login/"),
     )
     write(
         OUT / "checkout" / "index.html",
-        render_placeholder("Checkout", "Checkout is not required for this library edition. The available books can be opened directly from the archive."),
+        render_placeholder("Checkout", "Checkout is not required for this library edition. The available books can be opened directly from the archive.", canonical_path="/checkout/"),
     )
-    write(OUT / "404.html", render_placeholder("Page Not Found", "The page was not found in this library.", 0))
+    write(OUT / "404.html", render_placeholder("Page Not Found", "The page was not found in this library.", 0, noindex=True))
 
     for index, book in enumerate(books):
         previous_book = books[index - 1] if index > 0 else None
