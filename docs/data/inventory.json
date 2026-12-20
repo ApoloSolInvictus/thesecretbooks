@@ -1,7 +1,7 @@
 {
   "source": "https://dev-the-secret-books.pantheonsite.io",
   "fallback_source": "https://live-the-secret-books.pantheonsite.io",
-  "book_count": 48,
+  "book_count": 70,
   "books": [
     {
       "id": 1,
@@ -14,7 +14,12 @@
       "cover_asset": "assets/img/covers/ZAlQL4CO1wVHhryR24wf-1-1xlvi.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/protevangelion/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 866,
@@ -27,7 +32,12 @@
       "cover_asset": "assets/img/covers/E6Fo0Yd23eTAcQ7cjZqj-1-74f3w.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/enoch/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 868,
@@ -40,7 +50,12 @@
       "cover_asset": "assets/img/covers/ZrO7CPvnjYlVuk5Tb1OW-1-erpxv.jpg",
       "original_url": "https://live-the-secret-books.pantheonsite.io/jasher/",
       "source_site": "https://live-the-secret-books.pantheonsite.io",
-      "pdf_note": "Pantheon public post pointed to Baruch.pdf; exported with a public Book of Jasher PDF override."
+      "pdf_note": "Pantheon public post pointed to Baruch.pdf; exported with a public Book of Jasher PDF override.",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 933,
@@ -53,7 +68,12 @@
       "cover_asset": "assets/img/covers/my3JG0moTWGzRgDkWFvJ-1-u9jl8.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/baruch/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 934,
@@ -66,7 +86,12 @@
       "cover_asset": "assets/img/covers/rOcZOhEwflTtMHes15K7-1-z5154.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/the-prayer-of-manasses/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 935,
@@ -79,7 +104,12 @@
       "cover_asset": "assets/img/covers/czsYWj3JRz5fiG8cnEo5-1-ytm7h.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/the-wisdom-of-salomon/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 936,
@@ -92,7 +122,12 @@
       "cover_asset": "assets/img/covers/8qSofu6ZsGfX1Xa0dTHV-1-4oq59.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/ecclesiasticus/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 937,
@@ -105,7 +140,12 @@
       "cover_asset": "assets/img/covers/uD9HZBUjCx8OKzMGEQaS-1-l25w2.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/nathan-the-prophet/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 938,
@@ -118,7 +158,12 @@
       "cover_asset": "assets/img/covers/Nnv2o3P9wxTTiYkQZgs9-1-smhfi.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/the-testament-of-solomon/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 959,
@@ -131,7 +176,12 @@
       "cover_asset": "assets/img/covers/3aKWktFXQwiM4AFD4ipV-1-1dryp.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/the-book-of-the-covenant/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 960,
@@ -144,7 +194,12 @@
       "cover_asset": "assets/img/covers/uBXqv8VZyCcjPJpmLkfL-1-i77lb.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/shepherd-of-hermas/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 961,
@@ -157,7 +212,12 @@
       "cover_asset": "assets/img/covers/TDsekcUuGseauE7C6v5g-1-bfdnu.jpg",
       "original_url": "https://live-the-secret-books.pantheonsite.io/book-of-wars-of-the-lord/",
       "source_site": "https://live-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 973,
@@ -170,7 +230,12 @@
       "cover_asset": "assets/img/covers/Hnh0K7Dh7LMIoc8TPobZ-1-wmwo5.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/the-first-book-of-the-maccabees/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 974,
@@ -183,7 +248,12 @@
       "cover_asset": "assets/img/covers/BdHDFxNqsFW6Pmx3OQ1S-1-w3pd0.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/the-second-book-of-the-maccabees/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 975,
@@ -196,7 +266,12 @@
       "cover_asset": "assets/img/covers/vejugodtXM9DLX0d5gfB-1-xbwsw.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/the-third-book-of-the-maccabees/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 984,
@@ -209,7 +284,12 @@
       "cover_asset": "assets/img/covers/aLA2UGXLGC1iQ9geEjdc-1-wkykz.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/the-fourth-book-of-the-maccabees/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 985,
@@ -222,7 +302,12 @@
       "cover_asset": "assets/img/covers/dpxBXUoy5LYZewb3RShD-1-n2fg5.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/the-epistle-of-barnabas/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 996,
@@ -235,7 +320,12 @@
       "cover_asset": "assets/img/covers/m94sKvXo081kDodTmHsM-1-tf0ug.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/the-dialogue-of-the-savior/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 997,
@@ -248,7 +338,12 @@
       "cover_asset": "assets/img/covers/p1fapwn85GxPyKfi4PZ7-1-pih1k.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/the-acts-of-paul/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 998,
@@ -261,7 +356,12 @@
       "cover_asset": "assets/img/covers/FJcyCh599RV6275w0LUY-1-fbdme.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/the-gospel-of-mary-magdalene/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 999,
@@ -274,7 +374,12 @@
       "cover_asset": "assets/img/covers/dx5sazJskIscu35EOVqz-1-g6sds.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/gospel-of-thomas/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 1000,
@@ -287,7 +392,12 @@
       "cover_asset": "assets/img/covers/IFwfze7380CcutqkgnnN-1-d8hn7.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/the-acts-of-john/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 1001,
@@ -300,7 +410,12 @@
       "cover_asset": "assets/img/covers/pu5uyABhw9EkViTB8a4M-1-q12ap.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/the-apocalypse-of-peter/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 1014,
@@ -313,7 +428,12 @@
       "cover_asset": "assets/img/covers/OY4sWh9LhJJ7BdrA74HI-1-7i0h7.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/the-gospel-of-peter/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 1015,
@@ -326,7 +446,12 @@
       "cover_asset": "assets/img/covers/GpLdbdSi5s1cQ7Ly1yVB-1-hq6ji.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/the-gospel-of-the-ebionites/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 1016,
@@ -339,7 +464,12 @@
       "cover_asset": "assets/img/covers/t0Fs9TKWS3sJJZ1223pS-1-kuhcs.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/the-gospel-of-the-nazarenes/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 1025,
@@ -352,7 +482,12 @@
       "cover_asset": "assets/img/covers/EFLD1eb2paxnhE9BpNGx-1-jq5gr.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/the-book-of-bel-and-the-dragon/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 1026,
@@ -365,7 +500,12 @@
       "cover_asset": "assets/img/covers/ukrdwqGw7vB4UeRZjmsV-1-rgr8o.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/the-prayer-of-azariah/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 1027,
@@ -378,7 +518,12 @@
       "cover_asset": "assets/img/covers/fFAC1TR6rmpQ2KllSGRi-1-ahwux.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/the-history-of-the-rechabites/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 1037,
@@ -391,7 +536,12 @@
       "cover_asset": "assets/img/covers/QqpslhkfSSJz9r69K26h-1-8r6pd.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/letter-of-jeremiah/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 1039,
@@ -404,7 +554,12 @@
       "cover_asset": "assets/img/covers/uxqlParQgLUHyzcGYMh6-1-mfrnp.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/the-book-of-wisdom/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 1041,
@@ -417,7 +572,12 @@
       "cover_asset": "assets/img/covers/6fxzsvtG921FqWEFT5Pk-1-sqzfz.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/psalms-of-salomon/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 1052,
@@ -430,7 +590,12 @@
       "cover_asset": "assets/img/covers/tAwSuER4b9kj9ySPsHfU-1-ic8if.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/the-martyrdom-of-isaiah/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 1053,
@@ -443,7 +608,12 @@
       "cover_asset": "assets/img/covers/ZgQhvz46kReoi5HHlorR-1-58zbk.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/the-book-of-jubilees/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 1054,
@@ -456,7 +626,12 @@
       "cover_asset": "assets/img/covers/Gh63CWZwJcmghea6WMaS-1-5nnof.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/the-rest-of-esther/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 1064,
@@ -469,7 +644,12 @@
       "cover_asset": "assets/img/covers/n0HvFqoNVEABFjqdEDXY-1-3yzr7.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/the-book-of-judith/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 1065,
@@ -482,7 +662,12 @@
       "cover_asset": "assets/img/covers/BoRRr4lHZHWkLohbns7Z-1-6sbqe.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/tobit/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 1066,
@@ -495,7 +680,12 @@
       "cover_asset": "assets/img/covers/J9uPLgAdW6AM5vI60jzp-1-bfcbd.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/3rd-ezra/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 1076,
@@ -508,7 +698,12 @@
       "cover_asset": "assets/img/covers/Rw23qz9ktt9HkJCmfdbY-1-xhl5y.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/the-second-book-of-esdras/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 1077,
@@ -521,7 +716,12 @@
       "cover_asset": "assets/img/covers/JkHakTsREvfrlhpDnQK2-1-2kk04.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/the-book-of-susanna/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 1078,
@@ -534,7 +734,12 @@
       "cover_asset": "assets/img/covers/KhXq4o2KO0SEhBl2S03y-1-m1nu5.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/holy-children/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 1088,
@@ -547,7 +752,12 @@
       "cover_asset": "assets/img/covers/WtBfBuptLIIZOqDcWnZg-1-rf8bu.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/the-additions-to-esther/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 1089,
@@ -560,7 +770,12 @@
       "cover_asset": "assets/img/covers/tlyTmNyZ65KqQptAl3sa-1-x9oxh.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/epistle-of-jeremiah/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 1240,
@@ -573,7 +788,12 @@
       "cover_asset": "assets/img/covers/OZBPx8VdPamdLklwzIHY-1-sh2b2.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/acts-of-andrew/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 1241,
@@ -586,7 +806,12 @@
       "cover_asset": "assets/img/covers/cEVpcjzHjccvn2CoyBfl-1-b98r0.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/the-apocalypse-of-zephaniah/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 1242,
@@ -599,7 +824,12 @@
       "cover_asset": "assets/img/covers/s0dezOrap0XVUGFRCQen-1-qy6xw.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/the-apocalypse-of-sedrach/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 1246,
@@ -612,7 +842,12 @@
       "cover_asset": "assets/img/covers/jCgsSn79IHl4pjbn4fi4-1-v3sjc.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/apocalypse-of-daniel/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
     },
     {
       "id": 1247,
@@ -625,7 +860,408 @@
       "cover_asset": "assets/img/covers/b2qQp18sqlkAg53r6EoI-1-snw4w.jpg",
       "original_url": "https://dev-the-secret-books.pantheonsite.io/apocalypse-of-paul/",
       "source_site": "https://dev-the-secret-books.pantheonsite.io",
-      "pdf_note": ""
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "",
+      "text_license": "",
+      "external_text_url": "",
+      "text_download": ""
+    },
+    {
+      "id": 1248,
+      "slug": "2-enoch",
+      "title": "2 Enoch",
+      "excerpt": "Also known as the Book of the Secrets of Enoch, this work follows Enoch through the heavens and into revelations about creation, judgment, and conduct.",
+      "pdf_url": "",
+      "pdf_asset": "",
+      "cover_url": "",
+      "cover_asset": "assets/img/TSB3.png",
+      "original_url": "https://www.biblicalrecord.com/bsb/2-enoch/",
+      "source_site": "https://www.biblicalrecord.com",
+      "pdf_note": "",
+      "text_asset": "assets/texts/2-enoch.json",
+      "text_source": "W. R. Morfill, The Book of the Secrets of Enoch (1896), as reproduced by The Biblical Record",
+      "text_license": "Public domain.",
+      "external_text_url": "",
+      "text_download": "assets/texts/2-enoch.txt"
+    },
+    {
+      "id": 1249,
+      "slug": "3-enoch",
+      "title": "3 Enoch",
+      "excerpt": "Also called the Hebrew Book of Enoch or Sefer Hekhalot, this work recounts Rabbi Ishmael's ascent through the heavenly palaces and his encounter with Metatron.",
+      "pdf_url": "",
+      "pdf_asset": "",
+      "cover_url": "",
+      "cover_asset": "assets/img/TSB3.png",
+      "original_url": "https://archive.org/details/3enochorhebrewbo00unse",
+      "source_site": "https://archive.org",
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "Hugo Odeberg, 3 Enoch or the Hebrew Book of Enoch (1928)",
+      "text_license": "Linked to the source scan only; reuse status varies by jurisdiction.",
+      "external_text_url": "https://archive.org/details/3enochorhebrewbo00unse",
+      "text_download": ""
+    },
+    {
+      "id": 1250,
+      "slug": "2-baruch",
+      "title": "2 Baruch",
+      "excerpt": "The Syriac Apocalypse of Baruch responds to Jerusalem's destruction with lament, visions, instruction, and a letter to the dispersed tribes.",
+      "pdf_url": "",
+      "pdf_asset": "",
+      "cover_url": "",
+      "cover_asset": "assets/img/TSB3.png",
+      "original_url": "https://www.biblicalrecord.com/bsb/2-baruch/",
+      "source_site": "https://www.biblicalrecord.com",
+      "pdf_note": "",
+      "text_asset": "assets/texts/2-baruch.json",
+      "text_source": "R. H. Charles, The Apocalypse of Baruch (1896), as reproduced by The Biblical Record",
+      "text_license": "Public domain.",
+      "external_text_url": "",
+      "text_download": "assets/texts/2-baruch.txt"
+    },
+    {
+      "id": 1251,
+      "slug": "3-baruch",
+      "title": "3 Baruch",
+      "excerpt": "In the Greek Apocalypse of Baruch, an angel guides the grieving Baruch through heavenly realms and scenes of judgment.",
+      "pdf_url": "",
+      "pdf_asset": "",
+      "cover_url": "",
+      "cover_asset": "assets/img/TSB3.png",
+      "original_url": "https://www.biblicalrecord.com/bsb/3-baruch/",
+      "source_site": "https://www.biblicalrecord.com",
+      "pdf_note": "",
+      "text_asset": "assets/texts/3-baruch.json",
+      "text_source": "H. Maldwyn Hughes, The Greek Apocalypse of Baruch (1913), as reproduced by The Biblical Record",
+      "text_license": "Public domain.",
+      "external_text_url": "",
+      "text_download": "assets/texts/3-baruch.txt"
+    },
+    {
+      "id": 1252,
+      "slug": "4-baruch",
+      "title": "4 Baruch",
+      "excerpt": "Also called the Rest of the Words of Baruch, this retelling follows Jeremiah and Baruch through Jerusalem's destruction and the return from exile.",
+      "pdf_url": "",
+      "pdf_asset": "",
+      "cover_url": "",
+      "cover_asset": "assets/img/TSB3.png",
+      "original_url": "https://www.biblicalrecord.com/bsb/4-baruch/",
+      "source_site": "https://www.biblicalrecord.com",
+      "pdf_note": "",
+      "text_asset": "assets/texts/4-baruch.json",
+      "text_source": "The Biblical Record, new working translation from the Greek",
+      "text_license": "CC0 1.0; AI-assisted and not reviewed by scholars.",
+      "external_text_url": "",
+      "text_download": "assets/texts/4-baruch.txt"
+    },
+    {
+      "id": 1253,
+      "slug": "apocalypse-of-abraham",
+      "title": "Apocalypse of Abraham",
+      "excerpt": "Abraham rejects idolatry and is led through a vision of heaven, creation, the chosen people, and the future.",
+      "pdf_url": "",
+      "pdf_asset": "",
+      "cover_url": "",
+      "cover_asset": "assets/img/TSB3.png",
+      "original_url": "https://www.biblicalrecord.com/bsb/apocalypse-of-abraham/",
+      "source_site": "https://www.biblicalrecord.com",
+      "pdf_note": "",
+      "text_asset": "assets/texts/apocalypse-of-abraham.json",
+      "text_source": "G. H. Box, The Apocalypse of Abraham (1918), as reproduced by The Biblical Record",
+      "text_license": "Public domain.",
+      "external_text_url": "",
+      "text_download": "assets/texts/apocalypse-of-abraham.txt"
+    },
+    {
+      "id": 1254,
+      "slug": "apocalypse-of-elijah",
+      "title": "Apocalypse of Elijah",
+      "excerpt": "This Coptic apocalypse warns its hearers about the adversary, persecution, and the final deliverance of the faithful.",
+      "pdf_url": "",
+      "pdf_asset": "",
+      "cover_url": "",
+      "cover_asset": "assets/img/TSB3.png",
+      "original_url": "https://doi.org/10.15699/9781628376708",
+      "source_site": "https://www.degruyterbrill.com",
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "Albert Pietersma, Susan Turner Comstock, and Harold W. Attridge, The Apocalypse of Elijah (1981)",
+      "text_license": "Copyrighted scholarly translation; linked to the publisher, not reproduced here.",
+      "external_text_url": "https://doi.org/10.15699/9781628376708",
+      "text_download": ""
+    },
+    {
+      "id": 1255,
+      "slug": "apocalypse-of-moses",
+      "title": "Apocalypse of Moses",
+      "excerpt": "The Greek Life of Adam and Eve tells of Adam's death, Eve's grief, and the story of humanity after Eden.",
+      "pdf_url": "",
+      "pdf_asset": "",
+      "cover_url": "",
+      "cover_asset": "assets/img/TSB3.png",
+      "original_url": "https://en.wikisource.org/wiki/Ante-Nicene_Fathers/Volume_VIII/Apocrypha_of_the_New_Testament/Revelation_of_Moses",
+      "source_site": "https://en.wikisource.org",
+      "pdf_note": "",
+      "text_asset": "assets/texts/apocalypse-of-moses.json",
+      "text_source": "Alexander Walker, Ante-Nicene Fathers, volume 8 (1886)",
+      "text_license": "Public-domain translation.",
+      "external_text_url": "",
+      "text_download": "assets/texts/apocalypse-of-moses.txt"
+    },
+    {
+      "id": 1256,
+      "slug": "life-of-adam-and-eve",
+      "title": "Life of Adam and Eve",
+      "excerpt": "This Ethiopic account follows Adam and Eve after Eden through hardship, prayer, and their hope of restoration.",
+      "pdf_url": "",
+      "pdf_asset": "",
+      "cover_url": "",
+      "cover_asset": "assets/img/TSB3.png",
+      "original_url": "https://www.biblicalrecord.com/bsb/1-adam-and-eve/",
+      "source_site": "https://www.biblicalrecord.com",
+      "pdf_note": "",
+      "text_asset": "assets/texts/life-of-adam-and-eve.json",
+      "text_source": "S. C. Malan, The Book of Adam and Eve (1882), as reproduced by The Biblical Record",
+      "text_license": "Public domain.",
+      "external_text_url": "",
+      "text_download": "assets/texts/life-of-adam-and-eve.txt"
+    },
+    {
+      "id": 1257,
+      "slug": "testament-of-abraham",
+      "title": "Testament of Abraham",
+      "excerpt": "Abraham resists the announcement of his death, sees a vision of judgment, and encounters Death.",
+      "pdf_url": "",
+      "pdf_asset": "",
+      "cover_url": "",
+      "cover_asset": "assets/img/TSB3.png",
+      "original_url": "https://www.biblicalrecord.com/bsb/testament-of-abraham/",
+      "source_site": "https://www.biblicalrecord.com",
+      "pdf_note": "",
+      "text_asset": "assets/texts/testament-of-abraham.json",
+      "text_source": "W. A. Craigie, Ante-Nicene Fathers, volume 9 (1896), recension A",
+      "text_license": "Public domain.",
+      "external_text_url": "",
+      "text_download": "assets/texts/testament-of-abraham.txt"
+    },
+    {
+      "id": 1258,
+      "slug": "testament-of-job",
+      "title": "Testament of Job",
+      "excerpt": "Job recounts his former life, his trials, and the faith and endurance of his household.",
+      "pdf_url": "",
+      "pdf_asset": "",
+      "cover_url": "",
+      "cover_asset": "assets/img/TSB3.png",
+      "original_url": "https://www.biblicalrecord.com/bsb/testament-of-job/",
+      "source_site": "https://www.biblicalrecord.com",
+      "pdf_note": "",
+      "text_asset": "assets/texts/testament-of-job.json",
+      "text_source": "Kaufmann Kohler, The Testament of Job (1897), as reproduced by The Biblical Record",
+      "text_license": "Public domain.",
+      "external_text_url": "",
+      "text_download": "assets/texts/testament-of-job.txt"
+    },
+    {
+      "id": 1259,
+      "slug": "testament-of-moses",
+      "title": "Testament of Moses",
+      "excerpt": "Also known as the Assumption of Moses, this surviving work presents Moses' final words to Joshua about Israel's future.",
+      "pdf_url": "",
+      "pdf_asset": "",
+      "cover_url": "",
+      "cover_asset": "assets/img/TSB3.png",
+      "original_url": "https://www.biblicalrecord.com/bsb/assumption-of-moses/",
+      "source_site": "https://www.biblicalrecord.com",
+      "pdf_note": "",
+      "text_asset": "assets/texts/testament-of-moses.json",
+      "text_source": "R. H. Charles, The Assumption of Moses (1913), as reproduced by The Biblical Record",
+      "text_license": "Public domain; the surviving Latin manuscript breaks off in chapter 12.",
+      "external_text_url": "",
+      "text_download": "assets/texts/testament-of-moses.txt"
+    },
+    {
+      "id": 1260,
+      "slug": "testament-of-the-twelve-patriarchs",
+      "title": "Testament of the Twelve Patriarchs",
+      "excerpt": "A collection of twelve farewell testaments attributed to Jacob's sons, combining family stories, ethical teaching, and visions of the future.",
+      "pdf_url": "",
+      "pdf_asset": "",
+      "cover_url": "",
+      "cover_asset": "assets/img/TSB3.png",
+      "original_url": "https://www.biblicalrecord.com/bsb/testament-of-reuben/",
+      "source_site": "https://www.biblicalrecord.com",
+      "pdf_note": "",
+      "text_asset": "assets/texts/testament-of-the-twelve-patriarchs.json",
+      "text_source": "R. H. Charles, The Testaments of the Twelve Patriarchs (1908), as reproduced by The Biblical Record",
+      "text_license": "Public domain.",
+      "external_text_url": "",
+      "text_download": "assets/texts/testament-of-the-twelve-patriarchs.txt"
+    },
+    {
+      "id": 1261,
+      "slug": "sibylline-oracles",
+      "title": "Sibylline Oracles",
+      "excerpt": "A collection of Greek prophetic poems that recount world history, condemn injustice, and look toward judgment and renewal.",
+      "pdf_url": "",
+      "pdf_asset": "",
+      "cover_url": "",
+      "cover_asset": "assets/img/TSB3.png",
+      "original_url": "https://en.wikisource.org/wiki/The_Sibylline_Oracles_(Terry,_2nd_edition)",
+      "source_site": "https://en.wikisource.org",
+      "pdf_note": "",
+      "text_asset": "assets/texts/sibylline-oracles.json",
+      "text_source": "Milton S. Terry, The Sibylline Oracles (1899)",
+      "text_license": "Public domain.",
+      "external_text_url": "",
+      "text_download": "assets/texts/sibylline-oracles.txt"
+    },
+    {
+      "id": 1262,
+      "slug": "odes-of-solomon",
+      "title": "Odes of Solomon",
+      "excerpt": "Early devotional poems preserved in Syriac and related witnesses, using images of light, living water, renewal, and divine love.",
+      "pdf_url": "",
+      "pdf_asset": "",
+      "cover_url": "",
+      "cover_asset": "assets/img/TSB3.png",
+      "original_url": "https://www.nuhra.net/nuhra-2021/",
+      "source_site": "https://www.nuhra.net",
+      "pdf_note": "",
+      "text_asset": "assets/texts/odes-of-solomon.json",
+      "text_source": "Samuel Zinner and Mark M. Mattison, The Odes of Solomon: The Nuhra Version (2021)",
+      "text_license": "Dedicated to the public domain by the translators.",
+      "external_text_url": "",
+      "text_download": "assets/texts/odes-of-solomon.txt"
+    },
+    {
+      "id": 1263,
+      "slug": "joseph-and-aseneth",
+      "title": "Joseph and Aseneth",
+      "excerpt": "This expanded story of Joseph and Aseneth follows her rejection of Egyptian idols, conversion, marriage, and the couple's later trials.",
+      "pdf_url": "",
+      "pdf_asset": "",
+      "cover_url": "",
+      "cover_asset": "assets/img/TSB3.png",
+      "original_url": "https://www.biblicalrecord.com/bsb/joseph-and-asenath/",
+      "source_site": "https://www.biblicalrecord.com",
+      "pdf_note": "",
+      "text_asset": "assets/texts/joseph-and-aseneth.json",
+      "text_source": "E. W. Brooks, Joseph and Asenath (1918)",
+      "text_license": "Public domain; Brooks died in 1955.",
+      "external_text_url": "",
+      "text_download": "assets/texts/joseph-and-aseneth.txt"
+    },
+    {
+      "id": 1264,
+      "slug": "letter-of-aristeas",
+      "title": "Letter of Aristeas",
+      "excerpt": "A Hellenistic Jewish account of the royal request for a Greek translation of the Law and the scholars sent from Jerusalem.",
+      "pdf_url": "",
+      "pdf_asset": "",
+      "cover_url": "",
+      "cover_asset": "assets/img/TSB3.png",
+      "original_url": "https://fontes.page/texts/greek-letter-of-aristeas/",
+      "source_site": "https://fontes.page",
+      "pdf_note": "",
+      "text_asset": "",
+      "text_source": "H. St. J. Thackeray, The Letter of Aristeas (1917), available through the Fontes reader",
+      "text_license": "Public domain in the United States; linked to the reader, not mirrored here.",
+      "external_text_url": "https://fontes.page/texts/greek-letter-of-aristeas/",
+      "text_download": ""
+    },
+    {
+      "id": 1265,
+      "slug": "biblical-antiquities",
+      "title": "Biblical Antiquities",
+      "excerpt": "Also called the Liber Antiquitatum Biblicarum, this retelling expands biblical history from Adam through the death of Saul.",
+      "pdf_url": "",
+      "pdf_asset": "",
+      "cover_url": "",
+      "cover_asset": "assets/img/TSB3.png",
+      "original_url": "https://sacred.plzhalp.us/bib/bap/index.htm",
+      "source_site": "https://sacred.plzhalp.us",
+      "pdf_note": "",
+      "text_asset": "assets/texts/biblical-antiquities.json",
+      "text_source": "M. R. James, The Biblical Antiquities of Philo (1917)",
+      "text_license": "Public domain.",
+      "external_text_url": "",
+      "text_download": "assets/texts/biblical-antiquities.txt"
+    },
+    {
+      "id": 1266,
+      "slug": "acts-of-thomas",
+      "title": "Acts of Thomas",
+      "excerpt": "Thomas travels to India, where his preaching, healings, hymns, and encounters with rulers shape the narrative.",
+      "pdf_url": "",
+      "pdf_asset": "",
+      "cover_url": "",
+      "cover_asset": "assets/img/TSB3.png",
+      "original_url": "https://www.biblicalrecord.com/bsb/acts-of-thomas/",
+      "source_site": "https://www.biblicalrecord.com",
+      "pdf_note": "",
+      "text_asset": "assets/texts/acts-of-thomas.json",
+      "text_source": "M. R. James, The Apocryphal New Testament (1924), as reproduced by The Biblical Record",
+      "text_license": "Public domain in the US and UK.",
+      "external_text_url": "",
+      "text_download": "assets/texts/acts-of-thomas.txt"
+    },
+    {
+      "id": 1267,
+      "slug": "acts-of-peter",
+      "title": "Acts of Peter",
+      "excerpt": "This early Christian narrative recounts Peter's contest with Simon Magus and the apostle's final days in Rome.",
+      "pdf_url": "",
+      "pdf_asset": "",
+      "cover_url": "",
+      "cover_asset": "assets/img/TSB3.png",
+      "original_url": "https://www.biblicalrecord.com/bsb/acts-of-peter/",
+      "source_site": "https://www.biblicalrecord.com",
+      "pdf_note": "",
+      "text_asset": "assets/texts/acts-of-peter.json",
+      "text_source": "M. R. James, The Apocryphal New Testament (1924), as reproduced by The Biblical Record",
+      "text_license": "Public domain in the US and UK.",
+      "external_text_url": "",
+      "text_download": "assets/texts/acts-of-peter.txt"
+    },
+    {
+      "id": 1268,
+      "slug": "didache",
+      "title": "Didache",
+      "excerpt": "The Teaching of the Twelve Apostles presents a concise guide to Christian ethics, worship, community life, and leadership.",
+      "pdf_url": "",
+      "pdf_asset": "",
+      "cover_url": "",
+      "cover_asset": "assets/img/TSB3.png",
+      "original_url": "https://www.biblicalrecord.com/bsb/didache/",
+      "source_site": "https://www.biblicalrecord.com",
+      "pdf_note": "",
+      "text_asset": "assets/texts/didache.json",
+      "text_source": "J. B. Lightfoot and J. R. Harmer, The Apostolic Fathers (1891), as reproduced by The Biblical Record",
+      "text_license": "Public domain.",
+      "external_text_url": "",
+      "text_download": "assets/texts/didache.txt"
+    },
+    {
+      "id": 1269,
+      "slug": "psalm-151",
+      "title": "Psalm 151",
+      "excerpt": "A short additional psalm traditionally associated with David's youth and victory over Goliath.",
+      "pdf_url": "",
+      "pdf_asset": "",
+      "cover_url": "",
+      "cover_asset": "assets/img/TSB3.png",
+      "original_url": "https://www.biblicalrecord.com/bsb/psalm-151/",
+      "source_site": "https://www.biblicalrecord.com",
+      "pdf_note": "",
+      "text_asset": "assets/texts/psalm-151.json",
+      "text_source": "World English Bible, as reproduced by The Biblical Record",
+      "text_license": "Public domain.",
+      "external_text_url": "",
+      "text_download": "assets/texts/psalm-151.txt"
     }
   ],
   "notes": [
@@ -633,6 +1269,7 @@
     "The dev WordPress REST API reported 46 public posts/books at export time.",
     "The static export includes any additional public books found on the live environment that are not present on dev.",
     "The Jasher post on Pantheon points to Baruch.pdf, so Jasher is exported with a public PDF override.",
-    "Dynamic WordPress features such as login, checkout, BuddyPress, and EDD cart are represented as static placeholder pages."
+    "Dynamic WordPress features such as login, checkout, BuddyPress, and EDD cart are represented as static placeholder pages.",
+    "Additional English editions are catalogued in tools/manual_books.json with per-title source and rights notes."
   ]
 }

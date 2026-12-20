@@ -7,6 +7,7 @@ import html
 import json
 import re
 import shutil
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -42,6 +43,7 @@ PDF_OVERRIDES = {
 SITE_CSS = """*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:hidden}body{margin:0;max-width:100%;overflow-x:hidden;background:#f5f5f7;color:#1d1d1f;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Roboto,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}a{color:inherit;text-decoration:none}img{max-width:100%;display:block}.site-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px clamp(22px,4vw,72px);background:rgba(255,255,255,.86);border-bottom:1px solid rgba(0,0,0,.08);backdrop-filter:saturate(180%) blur(20px);color:#1d1d1f}.home .site-header{position:absolute;left:0;right:0;background:transparent;border:0;backdrop-filter:none;color:#f5f5f7}.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:0}.brand img{width:34px;height:34px;border-radius:50%}.brand span{font-size:.94rem}.site-header nav{display:flex;align-items:center;flex-wrap:wrap;gap:22px;background:transparent}.site-header nav a{padding:0;border:0;background:transparent;color:inherit;font-size:.9rem;font-weight:600;letter-spacing:0;opacity:.82}.site-header nav a:hover{opacity:1}.hero{position:relative;min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,540px);align-items:center;gap:clamp(28px,5vw,76px);padding:126px clamp(24px,6vw,96px) 74px;background:var(--hero-image) center/cover no-repeat;overflow:hidden;color:#fff}.hero-mask{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.2) 54%,rgba(0,0,0,.38));z-index:0}.hero-copy,.hero-book{position:relative;z-index:1;min-width:0}.hero-copy{max-width:760px}.hero-logo{display:none}.hero h1,.page-hero h1,.book-reader h1,.product-copy h1{margin:0;font-size:4.8rem;line-height:.96;font-weight:700;letter-spacing:0;overflow-wrap:anywhere}.hero h1{color:#fff;text-shadow:0 18px 42px rgba(0,0,0,.48)}.hero p,.page-hero p,.book-reader p,.product-copy p{max-width:720px;margin:22px 0 0;color:rgba(255,255,255,.86);font-size:1.18rem;line-height:1.65}.hero-book{width:min(540px,42vw);justify-self:center;filter:drop-shadow(0 38px 48px rgba(0,0,0,.52));transform:translateY(14px) scale(1.1)}.hero-actions,.reader-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 18px;border:1px solid rgba(29,29,31,.16);border-radius:999px;background:rgba(255,255,255,.72);color:#1d1d1f;font-weight:700;letter-spacing:0;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:transform .18s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease}.button:hover{transform:translateY(-1px);background:#fff;border-color:rgba(29,29,31,.28);box-shadow:0 10px 28px rgba(0,0,0,.12)}.button.primary{background:#0071e3;color:#fff;border-color:#0071e3}.button.primary:hover{background:#147ce5;border-color:#147ce5}.button.full{width:100%;margin-top:12px}.book-read{padding:92px clamp(24px,7vw,112px);background:#fff;overflow:hidden}.book-read-inner{max-width:900px;color:#1d1d1f}.book-read h2,.characters-information h2,.author-bio h2,.features-information h2,.blog-information h2,.section-heading h2{margin:0 0 16px;color:#1d1d1f;font-size:3.4rem;line-height:1.04;font-weight:700;letter-spacing:0;overflow-wrap:anywhere}.book-read p,.characters-information p,.author-bio p,.features-information p,.blog-information p{color:#515154;font-size:1.06rem;line-height:1.7}.characters-information{padding:86px clamp(24px,7vw,112px);background:#f5f5f7;overflow:hidden}.character-slide{display:grid;grid-template-columns:250px minmax(0,760px);gap:34px;align-items:center;margin-top:28px}.character-slide img{width:250px;height:250px;object-fit:cover;border-radius:8px;box-shadow:0 22px 52px rgba(0,0,0,.12)}.character-slide h3{margin:0;color:#1d1d1f;font-size:2rem;line-height:1.08;font-weight:700;letter-spacing:0;overflow-wrap:anywhere}.author-information{display:grid;grid-template-columns:minmax(260px,42%) minmax(0,1fr);min-height:500px;background:#fff;overflow:hidden}.author-photo{min-height:500px;background:var(--author-image) center/contain no-repeat #f5f5f7}.author-bio{padding:clamp(48px,7vw,104px);align-self:center;min-width:0}.features-information{padding:86px clamp(24px,7vw,112px);background:#f5f5f7;color:#1d1d1f;overflow:hidden}.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}.feature-box{min-height:220px;padding:26px;border:1px solid rgba(29,29,31,.08);border-radius:8px;background:#fff;box-shadow:0 18px 50px rgba(0,0,0,.06)}.feature-box h3{margin:0 0 12px;color:#1d1d1f;font-size:1.26rem;line-height:1.15}.blog-information{padding:86px clamp(24px,7vw,112px);background:#fff;overflow:hidden}.secret-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:26px}.section{padding:80px clamp(24px,6vw,96px);overflow:hidden}.band{background:#f5f5f7}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:26px}.eyebrow{margin:0 0 10px;color:#6e6e73;font-size:.78rem;font-weight:800;letter-spacing:0;text-transform:uppercase}.book-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:18px}.book-grid.compact{grid-template-columns:repeat(auto-fit,minmax(158px,1fr))}.book-card{border:1px solid rgba(29,29,31,.08);border-radius:8px;background:#fff;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.06);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}.book-card:hover{transform:translateY(-3px);border-color:rgba(0,113,227,.34);box-shadow:0 24px 60px rgba(0,0,0,.12)}.book-card a{display:grid;grid-template-rows:1fr auto;height:100%}.book-card img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#e8e8ed}.book-card span{min-height:70px;padding:13px;color:#1d1d1f;font-weight:700;line-height:1.25}.centered{text-align:center;margin-top:30px}.page-hero{padding:110px clamp(24px,6vw,96px) 62px;background:#fff;border-bottom:1px solid rgba(0,0,0,.08)}.page-hero.narrow{min-height:unset}.page-hero h1,.book-reader h1,.product-copy h1{color:#1d1d1f}.page-hero p,.book-reader p,.product-copy p{color:#515154}.search-label{display:grid;gap:7px;max-width:540px;margin-top:26px}.search-label span{color:#6e6e73;font-weight:700}.search-label input{width:100%;min-height:48px;border:1px solid rgba(29,29,31,.15);border-radius:999px;background:#f5f5f7;color:#1d1d1f;padding:0 18px;font:inherit;outline:none}.search-label input:focus{border-color:#0071e3;background:#fff}.book-layout{display:grid;grid-template-columns:minmax(220px,350px) minmax(0,1fr);gap:40px;padding:58px clamp(24px,5vw,76px) 76px;background:#f5f5f7}.book-aside{position:sticky;top:96px;align-self:start}.book-cover{width:100%;border-radius:8px;border:1px solid rgba(29,29,31,.1);background:#e8e8ed;box-shadow:0 24px 60px rgba(0,0,0,.12)}.book-reader{min-width:0}.pdf-frame{width:100%;height:min(78vh,920px);margin-top:26px;border:1px solid rgba(29,29,31,.12);border-radius:8px;background:#fff}.product-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,460px);align-items:center;gap:44px;padding:90px clamp(24px,6vw,96px);background:#fff}.product-image{justify-self:center;max-height:640px;filter:drop-shadow(0 28px 34px rgba(0,0,0,.18))}.product-image.phone{max-height:540px}.pdf-panel,.audio-panel{padding:0 clamp(24px,6vw,96px) 76px;background:#fff}.audio-panel audio{width:100%;max-width:760px}.site-footer{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:28px clamp(24px,4vw,72px);color:#6e6e73;background:#f5f5f7;border-top:1px solid rgba(0,0,0,.08)}.site-footer p{margin:0}.site-footer a{color:#1d1d1f;font-weight:700}.hidden{display:none!important}@media (max-width:960px){.hero{grid-template-columns:1fr;min-height:unset;padding-top:112px}.hero-copy{max-width:680px}.hero-book{width:min(430px,86vw);transform:none;justify-self:start}.feature-grid,.secret-three{grid-template-columns:1fr}.book-read h2,.characters-information h2,.author-bio h2,.features-information h2,.blog-information h2,.section-heading h2{font-size:2.55rem}}@media (max-width:720px){.site-header{align-items:flex-start;flex-direction:column;gap:14px;padding:18px 22px}.site-header nav{gap:16px}.home .site-header{position:absolute}.hero{padding:132px 24px 54px;background-position:center;gap:24px}.hero h1,.page-hero h1,.book-reader h1,.product-copy h1{font-size:3rem;line-height:1}.hero p,.page-hero p,.book-reader p,.product-copy p,.book-read p,.characters-information p,.author-bio p,.features-information p,.blog-information p{font-size:1rem;line-height:1.62}.hero-actions,.reader-actions{display:grid;grid-template-columns:1fr;width:100%;max-width:330px}.button{width:100%;white-space:normal;text-align:center}.hero-book{width:min(330px,86vw)}.book-read,.characters-information,.features-information,.blog-information,.section,.product-layout,.page-hero{padding-left:24px;padding-right:24px}.book-read h2,.characters-information h2,.author-bio h2,.features-information h2,.blog-information h2,.section-heading h2{font-size:2.1rem}.book-layout,.product-layout,.author-information,.character-slide{grid-template-columns:1fr}.author-photo{min-height:330px}.author-bio{padding:46px 24px}.section-heading{display:block}.book-aside{position:static}.pdf-frame{height:68vh}.book-grid{grid-template-columns:repeat(auto-fill,minmax(138px,1fr))}.book-card span{min-height:82px}.site-footer{align-items:flex-start;flex-direction:column}}"""
 SITE_CSS_OVERRIDES = """.book-title-hero{position:relative;min-height:430px;display:flex;align-items:flex-end;padding:140px clamp(24px,6vw,96px) 64px;color:#fff;overflow:hidden}.book-title-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.76),rgba(0,0,0,.28) 58%,rgba(0,0,0,.62));z-index:0}.book-title-hero-inner{position:relative;z-index:1;max-width:820px}.book-title-hero .eyebrow{color:rgba(255,255,255,.78)}.book-title-hero h1{margin:0;font-size:clamp(3rem,7vw,6.2rem);line-height:.96;font-weight:700;letter-spacing:0;overflow-wrap:anywhere;text-shadow:0 18px 42px rgba(0,0,0,.52)}.book-title-hero p{max-width:760px;margin:20px 0 0;color:rgba(255,255,255,.86);font-size:1.08rem;line-height:1.65}.book-page .book-layout{padding-top:46px}.book-reader .eyebrow,.book-reader h1,.book-reader>p{display:none}.product-image.flipbook-cover{aspect-ratio:3/4;width:min(420px,80vw);max-height:680px;object-fit:cover;border-radius:8px;box-shadow:0 28px 60px rgba(0,0,0,.16)}@media (max-width:720px){.hero h1{font-size:2.55rem;line-height:1.04}.hero-copy{max-width:100%}.book-title-hero{min-height:360px;padding:126px 24px 48px}.book-title-hero h1{font-size:2.65rem}.book-title-hero p{font-size:1rem}}@media (max-width:390px){.hero h1{font-size:2.4rem}.site-header nav{gap:12px}.site-header nav a{font-size:.86rem}.book-title-hero h1{font-size:2.35rem}}"""
 AUDIO_PLAYER_CSS = """.tsb-audio-player{position:fixed;right:18px;bottom:18px;z-index:2147483000;display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;border:1px solid rgba(255,255,255,.36);border-radius:999px;background:rgba(245,245,247,.76);box-shadow:0 18px 48px rgba(0,0,0,.18);backdrop-filter:saturate(180%) blur(22px)}.tsb-audio-player button{appearance:none;border:0;background:transparent;color:#1d1d1f;cursor:pointer}.tsb-audio-main{width:52px;height:52px;display:grid;place-items:center;padding:0;border-radius:50%;background:#0071e3;color:#fff;box-shadow:0 10px 24px rgba(0,113,227,.28);transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}.tsb-audio-main:hover{transform:translateY(-1px);box-shadow:0 16px 34px rgba(0,113,227,.34)}.tsb-audio-main svg{width:25px;height:25px;fill:currentColor;margin-left:2px}.tsb-audio-player.is-playing .tsb-audio-main{background:#147ce5}.tsb-audio-player.is-blocked .tsb-audio-main{filter:saturate(1.18);box-shadow:0 0 0 3px rgba(0,113,227,.22),0 18px 42px rgba(0,0,0,.2)}.tsb-audio-volume{display:flex;align-items:center;gap:8px;color:#1d1d1f}.tsb-audio-volume-icon{width:24px;height:24px;display:grid;place-items:center;color:#1d1d1f}.tsb-audio-volume-icon svg{width:22px;height:22px;fill:currentColor}.tsb-audio-volume-icon svg path+path{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.tsb-audio-volume-range{--volume-fill:100%;appearance:none;width:104px;height:8px;border-radius:999px;background:transparent;outline:none;cursor:pointer}.tsb-audio-volume-range::-webkit-slider-runnable-track{height:8px;border-radius:999px;background:linear-gradient(90deg,#0071e3 var(--volume-fill),rgba(29,29,31,.18) var(--volume-fill))}.tsb-audio-volume-range::-webkit-slider-thumb{appearance:none;width:18px;height:18px;margin-top:-5px;border-radius:50%;background:#fff;border:1px solid rgba(29,29,31,.14);box-shadow:0 4px 14px rgba(0,0,0,.2)}.tsb-audio-volume-range::-moz-range-track{height:8px;border-radius:999px;background:linear-gradient(90deg,#0071e3 var(--volume-fill),rgba(29,29,31,.18) var(--volume-fill))}.tsb-audio-volume-range::-moz-range-thumb{width:18px;height:18px;border:1px solid rgba(29,29,31,.14);border-radius:50%;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.2)}@media (max-width:720px){.tsb-audio-player{right:14px;bottom:14px;padding:7px 10px 7px 7px}.tsb-audio-main{width:50px;height:50px}.tsb-audio-volume-range{width:88px}}"""
+BOOK_TEXT_CSS = ".book-text{max-width:900px;margin-top:28px;color:#27272a}.book-text-section{padding:26px 0;border-top:1px solid rgba(29,29,31,.1)}.book-text-section h2{margin:0 0 16px;font-size:1.55rem;line-height:1.2}.book-text-section p{margin:0 0 12px;color:#3a3a3c;font-family:Georgia,\"Times New Roman\",serif;font-size:1.05rem;line-height:1.75;white-space:pre-wrap}.text-attribution{padding:16px 18px;border-left:3px solid #0071e3;background:#fff;color:#515154;font-size:.92rem}.book-text-notice{margin-top:28px;padding:24px;border:1px solid rgba(29,29,31,.12);border-radius:8px;background:#fff}@media (max-width:720px){.book-text-section h2{font-size:1.3rem}.book-text-section p{font-size:1rem}}"
 SITE_JS = """(()=>{const TRACKS=__TSB_AUDIO_PLAYLIST__;const script=document.currentScript||[...document.scripts].find(item=>item.src&&item.src.includes("/assets/js/site.js"));const siteRoot=new URL("../../",script&&script.src?script.src:document.baseURI);const stateKey="tsbAudioStateV2";const volumeKey="tsbAudioVolumeV2";const playIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4v13.2L18.8 12z"/></svg>';const volumeIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"></path><path d="M16 8.5c1 .9 1.5 2.1 1.5 3.5S17 14.6 16 15.5"></path><path d="M18.6 6c1.6 1.6 2.4 3.6 2.4 6s-.8 4.4-2.4 6"></path></svg>';let player;let audio;let volumeRange;let currentIndex=0;let currentSource=null;let userPaused=false;let blocked=false;let saveTimer=0;function clamp(value,min,max){return Math.min(max,Math.max(min,value));}function readState(){try{return JSON.parse(sessionStorage.getItem(stateKey)||"{}")||{};}catch{return {};}}function saveState(){if(!audio||!currentSource)return;const state={index:currentIndex,src:currentSource.src,time:audio.currentTime||0,volume:audio.volume,userPaused};sessionStorage.setItem(stateKey,JSON.stringify(state));localStorage.setItem(volumeKey,String(audio.volume));}function scheduleSave(){clearTimeout(saveTimer);saveTimer=setTimeout(saveState,250);}function updateVolumeUI(){if(!volumeRange||!audio)return;const value=Math.round(audio.volume*100);volumeRange.value=String(value);volumeRange.style.setProperty("--volume-fill",value+"%");}function pickSource(track){if(!track||!track.sources||!track.sources.length)return null;return track.sources.find(source=>!source.type||audio.canPlayType(source.type))||track.sources[0];}function setPlayerState(){if(!player||!audio)return;player.classList.toggle("is-playing",!audio.paused&&!audio.ended);player.classList.toggle("is-blocked",blocked&&audio.paused&&!userPaused);updateVolumeUI();}function requestPlay(){if(!audio||!currentSource)return;blocked=false;const promise=audio.play();if(promise&&typeof promise.then==="function"){promise.then(()=>{blocked=false;setPlayerState();saveState();}).catch(()=>{blocked=true;setPlayerState();});}else{setPlayerState();}return promise;}function loadTrack(index,options={}){if(!TRACKS.length||!audio)return;currentIndex=(index+TRACKS.length)%TRACKS.length;currentSource=pickSource(TRACKS[currentIndex]);if(!currentSource)return;const nextUrl=new URL(currentSource.src,siteRoot).href;if(audio.src!==nextUrl){audio.src=nextUrl;audio.load();}const resumeTime=Number(options.time||0);if(resumeTime>0){const applyTime=()=>{try{if(Number.isFinite(audio.duration)&&resumeTime<audio.duration-1)audio.currentTime=resumeTime;}catch{}};if(audio.readyState>=1)applyTime();else audio.addEventListener("loadedmetadata",applyTime,{once:true});}if(!userPaused)requestPlay();setPlayerState();}function nextTrack(){loadTrack(currentIndex+1,{time:0});}function setVolume(value){if(!audio)return;audio.volume=clamp(Number(value)/100,0,1);updateVolumeUI();scheduleSave();setPlayerState();}function buildPlayer(){if(!TRACKS.length||document.querySelector("[data-tsb-audio-player]"))return;const state=readState();const savedTrackIndex=state.src?TRACKS.findIndex(track=>track.sources.some(source=>source.src===state.src)):-1;currentIndex=savedTrackIndex>=0?savedTrackIndex:Number.isInteger(state.index)&&state.index>=0&&state.index<TRACKS.length?state.index:0;userPaused=state.userPaused===true;audio=document.createElement("audio");audio.preload="auto";audio.volume=1;player=document.createElement("div");player.className="tsb-audio-player";player.dataset.tsbAudioPlayer="";const main=document.createElement("button");main.className="tsb-audio-main";main.type="button";main.setAttribute("aria-label","Play audio");main.innerHTML=playIcon;const volume=document.createElement("div");volume.className="tsb-audio-volume";const volumeMark=document.createElement("span");volumeMark.className="tsb-audio-volume-icon";volumeMark.setAttribute("aria-hidden","true");volumeMark.innerHTML=volumeIcon;volumeRange=document.createElement("input");volumeRange.className="tsb-audio-volume-range";volumeRange.type="range";volumeRange.min="0";volumeRange.max="100";volumeRange.step="1";volumeRange.setAttribute("aria-label","Volume");volume.append(volumeMark,volumeRange);player.append(audio,main,volume);document.body.append(player);main.addEventListener("click",()=>{if(audio.paused){userPaused=false;loadTrack(currentIndex,{time:audio.currentTime||0});}else{userPaused=true;audio.pause();saveState();setPlayerState();}});volumeRange.addEventListener("input",event=>setVolume(event.currentTarget.value));audio.addEventListener("play",()=>{blocked=false;setPlayerState();saveState();});audio.addEventListener("pause",()=>{setPlayerState();saveState();});audio.addEventListener("timeupdate",scheduleSave);audio.addEventListener("volumechange",()=>{updateVolumeUI();scheduleSave();});audio.addEventListener("ended",nextTrack);audio.addEventListener("error",()=>{setTimeout(nextTrack,700);});window.addEventListener("pagehide",saveState);document.addEventListener("pointerdown",()=>{if(blocked&&!userPaused)requestPlay();},{once:true,capture:true});const track=TRACKS[currentIndex];const source=track?pickSource(track):null;const resumeTime=source&&state.src===source.src?Number(state.time||0):0;updateVolumeUI();loadTrack(currentIndex,{time:resumeTime});}function initBookSearch(root=document){const input=root.querySelector("[data-book-search]");const grid=root.querySelector("[data-book-grid]");if(!input||!grid||input.dataset.searchReady)return;input.dataset.searchReady="1";const cards=[...grid.querySelectorAll(".book-card")];input.addEventListener("input",()=>{const q=input.value.trim().toLowerCase();cards.forEach(card=>{card.classList.toggle("hidden",q&&!card.dataset.title.includes(q));});});}function navigableUrl(anchor,event){if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return null;if(anchor.target&&anchor.target!=="_self")return null;if(anchor.hasAttribute("download"))return null;const href=anchor.getAttribute("href");if(!href||href.startsWith("#")||href.startsWith("mailto:")||href.startsWith("tel:"))return null;const url=new URL(href,location.href);if(url.origin!==location.origin)return null;if(url.hash&&url.pathname===location.pathname)return null;if(url.pathname.includes("/assets/")||url.pathname.includes("/audio/"))return null;const file=url.pathname.split("/").pop()||"";const ext=file.includes(".")?file.slice(file.lastIndexOf(".")).toLowerCase():"";if(ext&&ext!==".html")return null;return url;}function replaceFrom(nextDoc,selector){const current=document.querySelector(selector);const next=nextDoc.querySelector(selector);if(current&&next)current.replaceWith(document.importNode(next,true));}async function navigate(url,push=true){try{saveState();const response=await fetch(url.href,{credentials:"same-origin"});if(!response.ok)throw new Error("navigation failed");const html=await response.text();const nextDoc=new DOMParser().parseFromString(html,"text/html");if(!nextDoc.querySelector("main"))throw new Error("missing main");if(push)history.pushState({tsb:true},"",url.href);document.title=nextDoc.title;document.body.className=nextDoc.body.className;replaceFrom(nextDoc,"header.site-header");replaceFrom(nextDoc,"main");replaceFrom(nextDoc,"footer.site-footer");initBookSearch(document);window.scrollTo(0,0);}catch{location.href=url.href;}}function initNavigation(){document.addEventListener("click",event=>{const anchor=event.target.closest&&event.target.closest("a[href]");if(!anchor)return;const url=navigableUrl(anchor,event);if(!url)return;event.preventDefault();navigate(url,true);});window.addEventListener("popstate",()=>navigate(new URL(location.href),false));}function init(){initBookSearch(document);buildPlayer();initNavigation();}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();})();"""
 
 
@@ -58,6 +60,11 @@ class Book:
     original_url: str
     source_site: str
     pdf_note: str
+    text_asset: str = ""
+    text_source: str = ""
+    text_license: str = ""
+    external_text_url: str = ""
+    text_download: str = ""
 
 
 def request_bytes(url: str) -> bytes:
@@ -361,7 +368,7 @@ def render_books_index(books: list[Book]) -> str:
     <section class="page-hero narrow">
       <p class="eyebrow">Books</p>
       <h1>The Library</h1>
-      <p>{len(books)} books are available with readable PDF editions, covers, and direct downloads.</p>
+      <p>{len(books)} books are listed with English reading editions and source links.</p>
       <label class="search-label">
         <span>Search</span>
         <input type="search" data-book-search placeholder="Search books">
@@ -379,6 +386,38 @@ def render_books_index(books: list[Book]) -> str:
 def render_book(book: Book, previous_book: Book | None, next_book: Book | None) -> str:
     cover = rel(book.cover_asset, 1)
     pdf = rel(book.pdf_asset, 1)
+    text_url = rel(book.text_download or book.text_asset, 1)
+    text_html = ""
+    if book.text_asset:
+        text_data = json.loads((OUT / book.text_asset).read_text(encoding="utf-8"))
+        text_sections = []
+        for section in text_data:
+            paragraphs = "".join(
+                f"<p>{escape(paragraph)}</p>"
+                for paragraph in section.get("paragraphs", [])
+            )
+            text_sections.append(
+                f'<section class="book-text-section"><h2>{escape(section.get("heading", ""))}</h2>{paragraphs}</section>'
+            )
+        text_html = f'<div class="book-text">{"".join(text_sections)}</div>'
+    text_attribution = (
+        f'<p class="text-attribution">English edition: {escape(book.text_source)}. {escape(book.text_license)}</p>'
+        if book.text_source or book.text_license
+        else ""
+    )
+    if book.text_asset:
+        download_button = f'<a class="button primary full" href="{text_url}" download>Download English Text</a>'
+        reader_content = text_attribution + text_html
+    elif book.external_text_url:
+        download_button = f'<a class="button primary full" href="{escape(book.external_text_url)}" target="_blank" rel="noopener">Read English Edition</a>'
+        reader_content = (
+            f'<div class="book-text-notice">{text_attribution}'
+            f'<p>The linked edition is hosted by its source library and is not mirrored here.</p>'
+            f'<a class="button primary" href="{escape(book.external_text_url)}" target="_blank" rel="noopener">Open English Edition</a></div>'
+        )
+    else:
+        download_button = f'<a class="button primary full" href="{pdf}" download>Download PDF</a>'
+        reader_content = f'<iframe class="pdf-frame" title="{escape(book.title)} PDF" src="{pdf}"></iframe>'
     prev_link = (
         f'<a class="button" href="../{previous_book.slug}/index.html">Previous</a>'
         if previous_book
@@ -401,18 +440,18 @@ def render_book(book: Book, previous_book: Book | None, next_book: Book | None) 
     <article class="book-layout">
       <aside class="book-aside">
         <img class="book-cover" src="{cover}" alt="">
-        <a class="button primary full" href="{pdf}" download>Download PDF</a>
+        {download_button}
       </aside>
       <section class="book-reader">
         <p class="eyebrow">The Secret Books</p>
         <h1>{escape(book.title)}</h1>
         <p>{escape(book.excerpt or "Read the preserved PDF edition in the static library.")}</p>
         <div class="reader-actions">
-          {prev_link}
-          <a class="button" href="../books/index.html">All Books</a>
-          {next_link}
+{prev_link}
+<a class="button" href="../books/index.html">All Books</a>
+{next_link}
         </div>
-        <iframe class="pdf-frame" title="{escape(book.title)} PDF" src="{pdf}"></iframe>
+        {reader_content}
       </section>
     </article>
   </main>
@@ -621,13 +660,106 @@ def collect_audio_playlist() -> list[dict[str, Any]]:
 
 def write_static_assets(audio_playlist: list[dict[str, Any]]) -> None:
     playlist_json = json.dumps(audio_playlist, ensure_ascii=False)
-    write(ASSETS / "css" / "styles.css", SITE_CSS + SITE_CSS_OVERRIDES + AUDIO_PLAYER_CSS)
+    write(ASSETS / "css" / "styles.css", SITE_CSS + SITE_CSS_OVERRIDES + BOOK_TEXT_CSS + AUDIO_PLAYER_CSS)
     write(
         ASSETS / "js" / "site.js",
         SITE_JS.replace("__TSB_AUDIO_PLAYLIST__", playlist_json),
     )
 
+
+def load_manual_books(existing: list[Book]) -> list[Book]:
+    manifest = ROOT / "tools" / "manual_books.json"
+    if not manifest.exists():
+        return []
+    entries = json.loads(manifest.read_text(encoding="utf-8"))
+    existing_slugs = {book.slug for book in existing}
+    next_id = max((book.id for book in existing), default=0) + 1
+    added = []
+    for entry in entries:
+        if entry["slug"] in existing_slugs:
+            continue
+        added.append(
+            Book(
+                id=next_id + len(added),
+                slug=entry["slug"],
+                title=entry["title"],
+                excerpt=entry["excerpt"],
+                pdf_url="",
+                pdf_asset="",
+                cover_url="",
+                cover_asset="assets/img/TSB3.png",
+                original_url=entry.get("original_url", ""),
+                source_site=entry.get("source_site", ""),
+                pdf_note="",
+                text_asset=entry.get("text_asset", ""),
+                text_source=entry.get("text_source", ""),
+                text_license=entry.get("text_license", ""),
+                external_text_url=entry.get("external_text_url", ""),
+                text_download=f"assets/texts/{entry['slug']}.txt" if entry.get("text_asset") else "",
+            )
+        )
+    return added
+
+
+def write_text_downloads(books: list[Book]) -> None:
+    for book in books:
+        if not book.text_asset or not book.text_download:
+            continue
+        data = json.loads((OUT / book.text_asset).read_text(encoding="utf-8"))
+        lines = [book.title, ""]
+        for section in data:
+            lines.extend([section.get("heading", ""), ""])
+            lines.extend(section.get("paragraphs", []))
+            lines.append("")
+        lines.extend([f"English edition: {book.text_source}", book.text_license])
+        write(OUT / book.text_download, "\n".join(lines) + "\n")
+
+
+def manual_only() -> None:
+    inventory_path = OUT / "data" / "inventory.json"
+    inventory = json.loads(inventory_path.read_text(encoding="utf-8"))
+    books = [Book(**item) for item in inventory["books"]]
+    added = load_manual_books(books)
+    books.extend(added)
+    manifest_entries = json.loads((ROOT / "tools" / "manual_books.json").read_text(encoding="utf-8"))
+    manifest_by_slug = {item["slug"]: item for item in manifest_entries}
+    manifest_slugs = set(manifest_by_slug)
+    manual_slugs = manifest_slugs.intersection({book.slug for book in books})
+    if not manual_slugs:
+        raise SystemExit("No new manual books were added; check tools/manual_books.json.")
+
+    for book in books:
+        entry = manifest_by_slug.get(book.slug)
+        if not entry:
+            continue
+        book.original_url = entry.get("original_url", book.original_url)
+        book.source_site = entry.get("source_site", book.source_site)
+        book.text_asset = entry.get("text_asset", "")
+        book.text_source = entry.get("text_source", "")
+        book.text_license = entry.get("text_license", "")
+        book.external_text_url = entry.get("external_text_url", "")
+        book.text_download = f"assets/texts/{book.slug}.txt" if book.text_asset else ""
+    write_text_downloads(books)
+    write(ASSETS / "css" / "styles.css", SITE_CSS + SITE_CSS_OVERRIDES + BOOK_TEXT_CSS + AUDIO_PLAYER_CSS)
+    for index, book in enumerate(books):
+        if book.slug not in manual_slugs:
+            continue
+        previous_book = books[index - 1] if index else None
+        next_book = books[index + 1] if index + 1 < len(books) else None
+        write(OUT / book.slug / "index.html", render_book(book, previous_book, next_book))
+    write(OUT / "books" / "index.html", render_books_index(books))
+    inventory["book_count"] = len(books)
+    inventory["books"] = [book.__dict__ for book in books]
+    note = "Additional English editions are catalogued in tools/manual_books.json with per-title source and rights notes."
+    if note not in inventory.setdefault("notes", []):
+        inventory["notes"].append(note)
+    write(inventory_path, json.dumps(inventory, indent=2, ensure_ascii=False))
+    print(f"updated {len(manual_slugs)} manual books; inventory has {len(books)} books")
+
 def main() -> None:
+    if "--manual-only" in sys.argv[1:]:
+        manual_only()
+        return
     if OUT.exists():
         for item in OUT.iterdir():
             if item.name in {"assets", "audio"}:
@@ -641,6 +773,11 @@ def main() -> None:
     assets, audio_asset = collect_site_assets()
     write_static_assets(collect_audio_playlist())
     books = collect_books()
+    books.extend(load_manual_books(books))
+    for book in books:
+        if book.text_asset and not book.text_download:
+            book.text_download = f"assets/texts/{book.slug}.txt"
+    write_text_downloads(books)
 
     write(OUT / "index.html", render_home(books, assets))
     write(OUT / "books" / "index.html", render_books_index(books))
