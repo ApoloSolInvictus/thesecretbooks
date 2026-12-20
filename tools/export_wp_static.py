@@ -761,6 +761,18 @@ def manual_only() -> None:
     if note not in inventory.setdefault("notes", []):
         inventory["notes"].append(note)
     write(inventory_path, json.dumps(inventory, indent=2, ensure_ascii=False))
+    home_path = OUT / "index.html"
+    if home_path.is_file():
+        home_html = home_path.read_text(encoding="utf-8")
+        home_html, replacements = re.subn(
+            r"(<h2>)\d+ books gathered(</h2>)",
+            rf"\g<1>{len(books)} books gathered\g<2>",
+            home_html,
+            count=1,
+        )
+        if replacements != 1:
+            raise SystemExit("Could not update the homepage book count.")
+        write(home_path, home_html)
     print(f"updated {len(manual_slugs)} manual books; inventory has {len(books)} books")
 
 def main() -> None:
