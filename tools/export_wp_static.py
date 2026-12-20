@@ -256,7 +256,7 @@ def book_card(book: Book, depth: int = 0) -> str:
     return f"""
       <article class="book-card" data-title="{escape(book.title.lower())}">
         <a href="{href}">
-          <img src="{cover}" alt="">
+          <img src="{cover}" alt="Cover artwork for {escape(book.title)}" loading="lazy" decoding="async">
           <span>{escape(book.title)}</span>
         </a>
       </article>
@@ -439,7 +439,7 @@ def render_book(book: Book, previous_book: Book | None, next_book: Book | None) 
     </section>
     <article class="book-layout">
       <aside class="book-aside">
-        <img class="book-cover" src="{cover}" alt="">
+        <img class="book-cover" src="{cover}" alt="Cover artwork for {escape(book.title)}" decoding="async">
         {download_button}
       </aside>
       <section class="book-reader">
@@ -678,6 +678,10 @@ def load_manual_books(existing: list[Book]) -> list[Book]:
     for entry in entries:
         if entry["slug"] in existing_slugs:
             continue
+        art_asset = f"assets/img/book-art/{entry['slug']}.jpg"
+        cover_asset = entry.get("cover_asset") or (
+            art_asset if (OUT / art_asset).is_file() else "assets/img/TSB3.png"
+        )
         added.append(
             Book(
                 id=next_id + len(added),
@@ -687,7 +691,7 @@ def load_manual_books(existing: list[Book]) -> list[Book]:
                 pdf_url="",
                 pdf_asset="",
                 cover_url="",
-                cover_asset="assets/img/TSB3.png",
+                cover_asset=cover_asset,
                 original_url=entry.get("original_url", ""),
                 source_site=entry.get("source_site", ""),
                 pdf_note="",
@@ -734,6 +738,9 @@ def manual_only() -> None:
             continue
         book.original_url = entry.get("original_url", book.original_url)
         book.source_site = entry.get("source_site", book.source_site)
+        art_asset = f"assets/img/book-art/{book.slug}.jpg"
+        if (OUT / art_asset).is_file():
+            book.cover_asset = art_asset
         book.text_asset = entry.get("text_asset", "")
         book.text_source = entry.get("text_source", "")
         book.text_license = entry.get("text_license", "")
