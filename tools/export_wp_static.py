@@ -47,6 +47,9 @@ BOOK_TEXT_CSS = ".book-text{max-width:900px;margin-top:28px;color:#27272a}.book-
 SITE_JS = """(()=>{const TRACKS=__TSB_AUDIO_PLAYLIST__;const script=document.currentScript||[...document.scripts].find(item=>item.src&&item.src.includes("/assets/js/site.js"));const siteRoot=new URL("../../",script&&script.src?script.src:document.baseURI);const stateKey="tsbAudioStateV2";const volumeKey="tsbAudioVolumeV2";const playIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4v13.2L18.8 12z"/></svg>';const volumeIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"></path><path d="M16 8.5c1 .9 1.5 2.1 1.5 3.5S17 14.6 16 15.5"></path><path d="M18.6 6c1.6 1.6 2.4 3.6 2.4 6s-.8 4.4-2.4 6"></path></svg>';let player;let audio;let volumeRange;let currentIndex=0;let currentSource=null;let userPaused=false;let blocked=false;let saveTimer=0;function clamp(value,min,max){return Math.min(max,Math.max(min,value));}function readState(){try{return JSON.parse(sessionStorage.getItem(stateKey)||"{}")||{};}catch{return {};}}function saveState(){if(!audio||!currentSource)return;const state={index:currentIndex,src:currentSource.src,time:audio.currentTime||0,volume:audio.volume,userPaused};sessionStorage.setItem(stateKey,JSON.stringify(state));localStorage.setItem(volumeKey,String(audio.volume));}function scheduleSave(){clearTimeout(saveTimer);saveTimer=setTimeout(saveState,250);}function updateVolumeUI(){if(!volumeRange||!audio)return;const value=Math.round(audio.volume*100);volumeRange.value=String(value);volumeRange.style.setProperty("--volume-fill",value+"%");}function pickSource(track){if(!track||!track.sources||!track.sources.length)return null;return track.sources.find(source=>!source.type||audio.canPlayType(source.type))||track.sources[0];}function setPlayerState(){if(!player||!audio)return;player.classList.toggle("is-playing",!audio.paused&&!audio.ended);player.classList.toggle("is-blocked",blocked&&audio.paused&&!userPaused);updateVolumeUI();}function requestPlay(){if(!audio||!currentSource)return;blocked=false;const promise=audio.play();if(promise&&typeof promise.then==="function"){promise.then(()=>{blocked=false;setPlayerState();saveState();}).catch(()=>{blocked=true;setPlayerState();});}else{setPlayerState();}return promise;}function loadTrack(index,options={}){if(!TRACKS.length||!audio)return;currentIndex=(index+TRACKS.length)%TRACKS.length;currentSource=pickSource(TRACKS[currentIndex]);if(!currentSource)return;const nextUrl=new URL(currentSource.src,siteRoot).href;if(audio.src!==nextUrl){audio.src=nextUrl;audio.load();}const resumeTime=Number(options.time||0);if(resumeTime>0){const applyTime=()=>{try{if(Number.isFinite(audio.duration)&&resumeTime<audio.duration-1)audio.currentTime=resumeTime;}catch{}};if(audio.readyState>=1)applyTime();else audio.addEventListener("loadedmetadata",applyTime,{once:true});}if(!userPaused)requestPlay();setPlayerState();}function nextTrack(){loadTrack(currentIndex+1,{time:0});}function setVolume(value){if(!audio)return;audio.volume=clamp(Number(value)/100,0,1);updateVolumeUI();scheduleSave();setPlayerState();}function buildPlayer(){if(!TRACKS.length||document.querySelector("[data-tsb-audio-player]"))return;const state=readState();const savedTrackIndex=state.src?TRACKS.findIndex(track=>track.sources.some(source=>source.src===state.src)):-1;currentIndex=savedTrackIndex>=0?savedTrackIndex:Number.isInteger(state.index)&&state.index>=0&&state.index<TRACKS.length?state.index:0;userPaused=state.userPaused===true;audio=document.createElement("audio");audio.preload="auto";audio.volume=1;player=document.createElement("div");player.className="tsb-audio-player";player.dataset.tsbAudioPlayer="";const main=document.createElement("button");main.className="tsb-audio-main";main.type="button";main.setAttribute("aria-label","Play audio");main.innerHTML=playIcon;const volume=document.createElement("div");volume.className="tsb-audio-volume";const volumeMark=document.createElement("span");volumeMark.className="tsb-audio-volume-icon";volumeMark.setAttribute("aria-hidden","true");volumeMark.innerHTML=volumeIcon;volumeRange=document.createElement("input");volumeRange.className="tsb-audio-volume-range";volumeRange.type="range";volumeRange.min="0";volumeRange.max="100";volumeRange.step="1";volumeRange.setAttribute("aria-label","Volume");volume.append(volumeMark,volumeRange);player.append(audio,main,volume);document.body.append(player);main.addEventListener("click",()=>{if(audio.paused){userPaused=false;loadTrack(currentIndex,{time:audio.currentTime||0});}else{userPaused=true;audio.pause();saveState();setPlayerState();}});volumeRange.addEventListener("input",event=>setVolume(event.currentTarget.value));audio.addEventListener("play",()=>{blocked=false;setPlayerState();saveState();});audio.addEventListener("pause",()=>{setPlayerState();saveState();});audio.addEventListener("timeupdate",scheduleSave);audio.addEventListener("volumechange",()=>{updateVolumeUI();scheduleSave();});audio.addEventListener("ended",nextTrack);audio.addEventListener("error",()=>{setTimeout(nextTrack,700);});window.addEventListener("pagehide",saveState);document.addEventListener("pointerdown",()=>{if(blocked&&!userPaused)requestPlay();},{once:true,capture:true});const track=TRACKS[currentIndex];const source=track?pickSource(track):null;const resumeTime=source&&state.src===source.src?Number(state.time||0):0;updateVolumeUI();loadTrack(currentIndex,{time:resumeTime});}function initBookSearch(root=document){const input=root.querySelector("[data-book-search]");const grid=root.querySelector("[data-book-grid]");if(!input||!grid||input.dataset.searchReady)return;input.dataset.searchReady="1";const cards=[...grid.querySelectorAll(".book-card")];input.addEventListener("input",()=>{const q=input.value.trim().toLowerCase();cards.forEach(card=>{card.classList.toggle("hidden",q&&!card.dataset.title.includes(q));});});}function navigableUrl(anchor,event){if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return null;if(anchor.target&&anchor.target!=="_self")return null;if(anchor.hasAttribute("download"))return null;const href=anchor.getAttribute("href");if(!href||href.startsWith("#")||href.startsWith("mailto:")||href.startsWith("tel:"))return null;const url=new URL(href,location.href);if(url.origin!==location.origin)return null;if(url.hash&&url.pathname===location.pathname)return null;if(url.pathname.includes("/assets/")||url.pathname.includes("/audio/"))return null;const file=url.pathname.split("/").pop()||"";const ext=file.includes(".")?file.slice(file.lastIndexOf(".")).toLowerCase():"";if(ext&&ext!==".html")return null;return url;}function replaceFrom(nextDoc,selector){const current=document.querySelector(selector);const next=nextDoc.querySelector(selector);if(current&&next)current.replaceWith(document.importNode(next,true));}async function navigate(url,push=true){try{saveState();const response=await fetch(url.href,{credentials:"same-origin"});if(!response.ok)throw new Error("navigation failed");const html=await response.text();const nextDoc=new DOMParser().parseFromString(html,"text/html");if(!nextDoc.querySelector("main"))throw new Error("missing main");if(push)history.pushState({tsb:true},"",url.href);document.title=nextDoc.title;document.body.className=nextDoc.body.className;replaceFrom(nextDoc,"header.site-header");replaceFrom(nextDoc,"main");replaceFrom(nextDoc,"footer.site-footer");initBookSearch(document);window.scrollTo(0,0);}catch{location.href=url.href;}}function initNavigation(){document.addEventListener("click",event=>{const anchor=event.target.closest&&event.target.closest("a[href]");if(!anchor)return;const url=navigableUrl(anchor,event);if(!url)return;event.preventDefault();navigate(url,true);});window.addEventListener("popstate",()=>navigate(new URL(location.href),false));}function init(){initBookSearch(document);buildPlayer();initNavigation();}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();})();"""
 
 
+PAGE_HERO_CSS = """.hero-page-art{width:min(430px,38vw);height:min(68vh,620px);object-fit:contain;justify-self:center;transform:none}.hero .search-label span{color:rgba(255,255,255,.86)}.hero .search-label input{background:rgba(255,255,255,.94)}.book-title-hero{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,480px);align-items:center;gap:clamp(28px,5vw,76px);padding:126px clamp(24px,6vw,96px) 74px;background-position:center;background-size:cover}.book-title-hero-inner{max-width:760px}@media(max-width:960px){.hero-page-art{width:min(390px,80vw);height:min(44vh,400px);margin:0 auto}.book-title-hero{grid-template-columns:1fr;min-height:unset;padding-top:112px}}@media(max-width:720px){.hero-page-art{width:min(330px,86vw);height:min(40vh,360px)}.book-title-hero{padding:132px 24px 54px;gap:24px}}"""
+
+
 @dataclass
 class Book:
     id: int
@@ -363,16 +366,24 @@ def render_home(books: list[Book], assets: dict[str, str]) -> str:
 
 def render_books_index(books: list[Book]) -> str:
     cards = "".join(book_card(book, 1) for book in books)
+    hero_bg = rel("assets/img/TSB1.jpg", 1)
+    featured = books[0] if books else None
+    cover = rel(featured.cover_asset, 1) if featured else rel("assets/img/TSB2.png", 1)
+    cover_alt = f"Cover artwork for {escape(featured.title)}" if featured else "The Secret Books cover"
     return page_start("Books", 1, "library", "/books/") + f"""
   <main>
-    <section class="page-hero narrow">
-      <p class="eyebrow">Books</p>
-      <h1>The Library</h1>
-      <p>{len(books)} books are listed with English reading editions and source links.</p>
-      <label class="search-label">
-        <span>Search</span>
-        <input type="search" data-book-search placeholder="Search books">
-      </label>
+    <section class="hero page-feature-hero library-page-hero" style="background: url('{hero_bg}') center/cover no-repeat">
+      <div class="hero-mask"></div>
+      <div class="hero-copy">
+        <p class="eyebrow">Books</p>
+        <h1>The Library</h1>
+        <p>{len(books)} books are listed with English reading editions and source links.</p>
+        <label class="search-label">
+          <span>Search</span>
+          <input type="search" data-book-search placeholder="Search books">
+        </label>
+      </div>
+      <img class="hero-book hero-page-art" src="{cover}" alt="{cover_alt}" decoding="async">
     </section>
     <section class="section">
       <div class="book-grid" data-book-grid>
@@ -383,8 +394,14 @@ def render_books_index(books: list[Book]) -> str:
 """ + page_end(1)
 
 
-def render_book(book: Book, previous_book: Book | None, next_book: Book | None) -> str:
+def render_book(
+    book: Book,
+    previous_book: Book | None,
+    next_book: Book | None,
+    hero_bg_asset: str = "assets/img/TSB1.jpg",
+) -> str:
     cover = rel(book.cover_asset, 1)
+    hero_bg = rel(hero_bg_asset, 1)
     pdf = rel(book.pdf_asset, 1)
     text_url = rel(book.text_download or book.text_asset, 1)
     text_html = ""
@@ -430,12 +447,13 @@ def render_book(book: Book, previous_book: Book | None, next_book: Book | None) 
     )
     return page_start(book.title, 1, "book-page", f"/{book.slug}/") + f"""
   <main>
-    <section class="book-title-hero" style="background: url('{cover}') center/cover no-repeat">
+    <section class="hero book-title-hero" style="background: url('{hero_bg}') center/cover no-repeat">
       <div class="book-title-hero-inner">
         <p class="eyebrow">The Secret Books</p>
         <h1>{escape(book.title)}</h1>
         <p>{escape(book.excerpt or "Read the preserved PDF edition in the library.")}</p>
       </div>
+      <img class="hero-book hero-page-art" src="{cover}" alt="Cover artwork for {escape(book.title)}" decoding="async">
     </section>
     <article class="book-layout">
       <aside class="book-aside">
@@ -459,18 +477,22 @@ def render_book(book: Book, previous_book: Book | None, next_book: Book | None) 
 
 
 def render_ibook(assets: dict[str, str]) -> str:
+    hero_bg = rel(assets["hero_bg"], 1)
     pdf = rel(assets["ibook_pdf"], 1)
     image = rel(assets.get("book_cover") or assets["ibook_img"], 1)
     return page_start("iBook", 1, "product-page", "/ibook/") + f"""
   <main>
-    <section class="product-layout">
-      <div class="product-copy">
+    <section class="hero page-feature-hero product-hero" style="background: url('{hero_bg}') center/cover no-repeat">
+      <div class="hero-mask"></div>
+      <div class="hero-copy">
         <p class="eyebrow">iBook</p>
         <h1>The Secret iBook</h1>
         <p>A visual companion edition for entering the ancient stories with a cinematic sense of place and time.</p>
-        <a class="button primary" href="{pdf}" download>Download iBook PDF</a>
+        <div class="hero-actions">
+          <a class="button primary" href="{pdf}" download>Download iBook PDF</a>
+        </div>
       </div>
-      <img class="product-image flipbook-cover" src="{image}" alt="">
+      <img class="hero-book hero-page-art" src="{image}" alt="The Secret iBook cover" decoding="async">
     </section>
     <section class="pdf-panel">
       <iframe class="pdf-frame" title="The Secret iBook PDF" src="{pdf}"></iframe>
@@ -480,12 +502,14 @@ def render_ibook(assets: dict[str, str]) -> str:
 
 
 def render_app(assets: dict[str, str], audio_asset: str) -> str:
+    hero_bg = rel(assets["hero_bg"], 1)
     app_img = rel(assets["app_img"], 1)
     audio = rel(audio_asset, 1)
     return page_start("Secret App", 1, "product-page", "/secret-app/") + f"""
   <main>
-    <section class="product-layout">
-      <div class="product-copy">
+    <section class="hero page-feature-hero product-hero" style="background: url('{hero_bg}') center/cover no-repeat">
+      <div class="hero-mask"></div>
+      <div class="hero-copy">
         <p class="eyebrow">App</p>
         <h1>Secret App</h1>
         <p>The mobile companion for The Secret Books, gathered here with a cinematic audio asset for contemplation and study.</p>
@@ -494,7 +518,7 @@ def render_app(assets: dict[str, str], audio_asset: str) -> str:
           <a class="button" href="{audio}" download>Download Audio</a>
         </div>
       </div>
-      <img class="product-image phone" src="{app_img}" alt="">
+      <img class="hero-book hero-page-art phone" src="{app_img}" alt="The Secret Books mobile app preview" decoding="async">
     </section>
     <section class="audio-panel">
       <h2>Audiobook Asset</h2>
@@ -660,7 +684,7 @@ def collect_audio_playlist() -> list[dict[str, Any]]:
 
 def write_static_assets(audio_playlist: list[dict[str, Any]]) -> None:
     playlist_json = json.dumps(audio_playlist, ensure_ascii=False)
-    write(ASSETS / "css" / "styles.css", SITE_CSS + SITE_CSS_OVERRIDES + BOOK_TEXT_CSS + AUDIO_PLAYER_CSS)
+    write(ASSETS / "css" / "styles.css", SITE_CSS + SITE_CSS_OVERRIDES + PAGE_HERO_CSS + BOOK_TEXT_CSS + AUDIO_PLAYER_CSS)
     write(
         ASSETS / "js" / "site.js",
         SITE_JS.replace("__TSB_AUDIO_PLAYLIST__", playlist_json),
@@ -747,10 +771,8 @@ def manual_only() -> None:
         book.external_text_url = entry.get("external_text_url", "")
         book.text_download = f"assets/texts/{book.slug}.txt" if book.text_asset else ""
     write_text_downloads(books)
-    write(ASSETS / "css" / "styles.css", SITE_CSS + SITE_CSS_OVERRIDES + BOOK_TEXT_CSS + AUDIO_PLAYER_CSS)
+    write(ASSETS / "css" / "styles.css", SITE_CSS + SITE_CSS_OVERRIDES + PAGE_HERO_CSS + BOOK_TEXT_CSS + AUDIO_PLAYER_CSS)
     for index, book in enumerate(books):
-        if book.slug not in manual_slugs:
-            continue
         previous_book = books[index - 1] if index else None
         next_book = books[index + 1] if index + 1 < len(books) else None
         write(OUT / book.slug / "index.html", render_book(book, previous_book, next_book))
